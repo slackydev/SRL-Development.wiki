@@ -1,6 +1,102 @@
 Work in progress
 
-# Highly specific types
+# Basic datatypes
+
+Simba uses a dialect of Pascal, which is influenced by Object Pascal, the language is called Lape. It's a a strongly-typed programming language, which means that all variables must be declared with a specific datatype when they are created. There are several core datatypes in Pascal, here are the ones that come to mind:
+
+
+
+**Integer** - An integer is a whole number without a decimal point. Lape provides several integer types, and the same type may have many names, byte, shortint, integer, and int64. The size of these types varies, with byte being the smallest (allowing values from 0 to 255) and int64 being the largest. For more details see the next section.
+
+**Float** - A float is a floating-point number with a decimal point. Lape provides up to three float types, Single and Double, and possibly Extended. Single precision numbers occupy 4 bytes of memory. Double precision numbers occupies 8 bytes of memory. While extended, which only exists on x86 architecture will occupy 10 bytes. 
+
+**Boolean** - A Boolean variable can only have two values: True or False. In Lape, the boolean data type is called Boolean and occupies 1 byte of memory.
+
+**Char** - A char is a single character such as 'a' or '9'. This datatype will occupy 1 byte of memory, an alias for this in lape is `ansichar`.
+
+**String** - A string is collection of characters `char`, for example `'Hello world'`. This datatype will occupy an undefined amount of byte of memory.
+
+These basic core datatypes are used extensively when programming, and are the building blocks for more complex data structures and objects. By understanding these basic datatypes, you can start to build more complex programs and applications in Simba.
+
+
+# Complex structures
+
+## Enum 
+Enum is a list of named values. For example, if you wanted to represent the days of the week, you could define an enum type called `EDays` with the values `Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday`. Enums are useful for defining a set of related constants that have a specific meaning or purpose.
+```pascal
+type 
+  EDayOfWeek = (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday)
+
+var
+  DayOfWeek = EDayOfWeek;
+begin
+  DayOfWeek := Wednesday;
+  WriteLn DayOfWeek;
+end.
+```
+
+## Set
+**Set** is a collection of values that builds on enums. A set is defined by listing the possible values inside parentheses. For example, if you wanted to define a set of colors, you could use the following syntax: `type TColors = set of (Red, Green, Blue, Yellow);`. Sets are useful for grouping related values and performing operations on them, such as intersection, union, and difference. A set would be defined much like an array, but holds several enum values, so it can be `Red` and `Blue`.
+
+## Record
+Lape has a composite datatype called a record, which is the same as a struct in C, Java and PHP. A record is a collection of fields that can be of different datatypes, and is defined using the record keyword. For example, you could define a TStudent record with fields for Name, Age, and GPA. Records are useful for grouping related data together and passing it as a single unit.
+```pascal
+type
+  TStudent = record 
+    Name: string;
+    Age: Int32;
+    GPA: Double;
+  end;
+```
+With this we have defined the structure, and how it looks, but this is just a definition. It doesn't store anything. We can now create a variable of this datatype to store information about a student:
+```
+var
+  john: TStudent;
+begin
+  john.Name := 'John Smith';
+  john.Age  := 19;
+  john.GPA  := 4.6;
+
+  WriteLn john;
+end;
+```
+There is an alternative way to initiate the record, which is shorter:
+```pascal
+var
+  john: TStudent;
+begin
+  john := ['John Smith', 19, 4.6];
+  WriteLn john;
+end;
+```
+
+## Arrays
+Arrays are another highly important datatype when working with Simba and Lape. They are used to store collections of values of the same datatype. An array is defined by specifying the datatype of the elements and using the array keyword `array of Int32`. Arrays can be resized and manipulated while the program is running. Arrays are useful for storing and manipulating large amounts of data. 
+
+> A real world analogy of arrays could be something like your collection of screwdriver bit sets, where each bit is stored in each their little holder (called element) in the box (the box is the array). The first bit is located at index `0` and the last would be located at "the number of bits" minus 1. Now a bitset is not usually stored in a straight series, but have rows, and such, but ignore that, think of them as in a line, where you can count them from start to finish. It may start out ordered, but you are free to screw up the order of that screwdriver bit sets. This is how arrays work, they do not care about the order the elements are in, and if you want it ordered, it's up to you to maintain order.
+
+There are a number of functions that relate to arrays, such as one function for checking how long the array is `Length`, which takes one argument, which is the array itself `Length(myArray)`. The function High is much like length, but it subtracts 1 from the length, so that it represents the location of the last element in the array.
+
+To access each individual element in the array you have to keep in mind that the array starts at 0, and ends at `High(myArray)` access it like `myArray[0]`, `myArray[1]`, `myArray[2]`, etc. For normal simple usage accessing individual points like this isn't often needed, but it's important to know and understand these basics if you want to venture into this.
+
+```pascal
+var
+  myArray: array of Int32;
+begin
+  myArray := [1,2,3,4,5,4,3,2,1];
+  WriteLn myArray;
+ 
+  // access first item:
+  WriteLn myArray[0];
+
+  // access last item:
+  WriteLn myArray[High(myArray)];
+end;
+```
+
+&nbsp;
+
+# Why specify types
 
 Computers need to know about the type of data they are working with. There are different types of data, such as numbers and text, and each type has different requirements for processing. For example, when dealing with numbers, a computer needs to know if the number is a whole number or a decimal number, and how big or small the number can be.
 
@@ -168,3 +264,28 @@ a += 100
 ```
 
 All the "combo assign operators" or "c-operators" work in a similar fashion. For example, `-=` subtracts the sum given on the right-hand side from the variable on the left-hand side and stores the result in the variable on the left-hand side. `/=` divides the variable on the left-hand side by the sum given on the right-hand side and stores the result in the variable on the left-hand side.
+
+
+# Comments
+
+Comments can be written in the code, after the instruction (code), or on an empty line above or below by starting with the symbol `//`. For example:
+
+```pascal
+var
+  value: Double;
+begin
+  // This is the number pi
+  pi := 3.14159265; // in front is the number pi
+  // Above is the number pi
+end;
+```
+
+A multiline comment can be created by using { and } around the text, or alternatively using `(*` `*)`:
+```pascal
+{
+This is a comment that spans
+over several lines!!
+}
+```
+
+Comments in the code are strongly recommended as you are often not the only one who will use this code, and it will make it easier for others to understand and possibly encourage reuse of your work.
