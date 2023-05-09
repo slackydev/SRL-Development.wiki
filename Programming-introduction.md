@@ -607,8 +607,9 @@ begin
 end;
 ```
 
+&nbsp;
 
-As an example, we can generate a random number using the 'Random' function in Simba. We assign the number `5` to the variable `a`, and we assign a random number between `2` and `8` to the variable `b`. We then use an if-statement to compare `a` and `b` and print a message depending on which one is greater. If `a` is greater, the message `a is greater than b` is printed. If `a` is less than `b`, the message `a is less than b` is printed. If neither condition is met, the message `a is equal to b` is printed.
+As an example, we can generate a random number using the 'Random' function in Simba. We assign the number "5" to the variable "a", and we assign a random number between `2` and `8` to the variable "b". We then use an if-statement to compare "a" and "b" and print a message depending on which one is greater. If "a" is greater, the message `a is greater than b` is printed. If "a" is less than "b", the message `a is less than b` is printed. If neither condition is met, the message `a is equal to b` is printed.
 
 ```pascal
 var
