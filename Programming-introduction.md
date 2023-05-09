@@ -393,3 +393,156 @@ end;
 This changes the value of the first element in the speeds list to 3, subtracts 30 from the second element in the times list, and changes the value of the last element in the accels list to 0.5.
 
 This numbering system is similar to the mathematical convention of using subscripts (e.g., v₁, v₂, v₃) to denote different values of a variable in a formula.
+
+
+
+# Functions
+
+Programming languages generally support functions, which are much broader than mathematical functions. Functions in programming are like mini-programs within the code that accomplish specific tasks, such as an algorithm, mathematical formula, or any task you want the program to perform later. Using functions can help you avoid writing repetitive code, and the code snippet within the function is not executed until you call the function later. This way, you can create a library of functions that you can use in multiple programs.
+
+A function has a name and takes a certain number of arguments. If needed, it can return an answer that depends on the argument values. We will also discuss indentation and blocks. Indentation means to shift in. For instance, in Pascal, we indent with two spaces when creating a new block of code. The contents of a function is a new block and should be indented with two spaces.
+
+Here's an example of a function and how it's used. Later, we'll explain how it's structured, pay no attention to the mathematical formula I chose, you don't have to understand the formula itself to understand how to create a function:
+
+```pascal
+(*
+ returns the field strength / gravity of an object in space
+ mass is given in 10²⁴ kg, and radius is given in kilometers
+*)
+function Gravity(mass, radius: Double): Double;
+var
+  gc: Double; //variable to hold the gravitational constant.
+begin
+  gc := 6.67*10**-11;
+  Result := gc * (mass*10**24) / (radius*1000)**2;
+end;
+
+// Using the function:
+var
+  earthGravity, marsGravity, venusGravity: Double;
+begin
+  earthGravity := Gravity(5.974, 6371);
+  marsGravity  := Gravity(0.64, 3400);
+  venusGravity := Gravity(4.9, 6050);
+end;
+```
+
+We can now use one of the built-in special function `WriteLn` to write the numbers in the debug box of Simba, so within that code-block, right before the `end` we can add the following:
+```pascal
+  WriteLn(earthGravity);
+  WriteLn(marsGravity);
+  WriteLn(venusGravity);
+```
+
+in sum it should look like this:
+```pascal
+function Gravity(mass, radius: Double): Double;
+var
+  gc: Double; //variable to hold the gravitational constant.
+begin
+  gc := 6.67*10**-11;
+  Result := gc * (mass*10**24) / (radius*1000)**2;
+end;
+
+var
+  earthGravity, marsGravity, venusGravity: Double;
+begin
+  earthGravity := Gravity(5.974, 6371);
+  marsGravity  := Gravity(0.64, 3400);
+  venusGravity := Gravity(4.9, 6050);
+
+  WriteLn(earthGravity);
+  WriteLn(marsGravity);
+  WriteLn(venusGravity);
+end;
+```
+
+We can also print it out in a slightly nicer and more organized way:
+```pascal
+  WriteLn('Gravity on Earth: ', earthGravity, ' m/s^2');
+  WriteLn('Gravity on Mars : ', marsGravity,  ' m/s^2');
+  WriteLn('Gravity on Venus: ', venusGravity, ' m/s^2');
+```
+
+
+Let's take a few steps back and go through the creation and use of a function. A function has a "header", that is, the definition of the function itself, this part defines what the function will be called, what the parameters of the function will be called, and the number of parameters, and what type the parameters are. Arguments are the data we send to the function when it is to be used, these arguments fill in the parameters.
+
+The `function` keyword is used to indicate the beginning of a function definition. After this, we write the name of the function, for example, `function Gravity`, where `Gravity` is the name. Then we list the function parameters within parentheses, separated by commas and or semicolons. If there are no parameters, the parentheses should still be present after the name.
+
+For example:
+```pascal
+function Gravity(mass, radius: Double)
+function NameAndAge(name: String; Age: Int32)
+function SimpleFunction()
+```
+
+After this portion we have to define the output type. So for example, the function `Gravity` should always return a decimal number, so we will use double as the return type:
+```pascal
+function Gravity(mass, radius: Double): Double;
+function NameAndAge(name: String; Age: Int32): Int32;
+function SimpleFunction(): Boolean;
+```
+
+Next, we start the function body. This may contain a number of variations, some functions need some variables, so we can declare them now, we can also declare types and constants, but not going to show that here, but it's the same as declaring variables.
+```pascal
+function Gravity(mass, radius: Double): Double;
+var
+  gc: Double;
+begin
+```
+
+while others do not, we we can skip that
+
+```pascal
+function SimpleFunction(): Boolean;
+begin
+```
+
+Now, we can begin to write the code for the function. As previously mentioned, a function is like a small program within a program. It can be an algorithm, a simple mathematical formula, or a task that you want the program to perform. This code is not executed until you make a function call, which means you can have many functions that are not executed in one program.
+
+The content of the function is a new block, and this block should be indented to show that it belongs to the function. When you start writing code in a new indentation level (2 spaces further to the right), you have left the current block.
+
+A function does not necessarily need to return a value, these types of functions are in pascal called `procedure`. Returning means leaving the function and returning to the part of the code that called the function. This can be done in one of two ways, either by directly using the `exit` command or by letting the interpreter read the function to the end where there is an implicit `exit` (a hidden return).
+
+Don't worry if you don't fully understand the math used in this example function. The focus here is on the overall structure of a function.
+
+First, we define the function "gravity" with two parameters, "mass" and "radius", and then we define the type of both these parameters. Inside the function, we calculate the force of gravity using a formula and assign the result to the variable "Result". However, keep in mind that "Result" has no concrete value yet because we haven't provided values for "mass" and "radius" - we haven't used the function yet.
+
+`Result` is a special variable, I do not declare it, it's already declared by Lape when you create the function. It will contain the resulting value of our function, which will be returned to the caller.
+
+To use the function, we need to "call" it by providing the required arguments. Each argument should be separated by a comma and should match the order and type of the parameters in the function definition. In this case, we specify the values for `mass` and `radius` as `5.974` and `6371`, respectively, and the result of the function call is stored in the variable named "Result" before it is returned.
+
+The we close the block, which we started with `begin`, by adding an `end` after the contents of the function.
+
+Here is the complete code:
+
+```pascal
+function Gravity(mass, radius: Double): Double;
+var
+  gc: Double; //variable to hold the gravitational constant.
+begin
+  gc := 6.67*10**-11;
+  Result := gc * (mass*10**24) / (radius*1000)**2;
+end;                               
+```
+
+Which we can now call, and print to the debug box in Simba:
+```pascal
+begin
+  WriteLn Gravity(5.974, 6371);
+end;
+```
+
+
+I also mentioned the exit command, the function could use that instead of the implicit return, like so:
+```pascal
+function Gravity(mass, radius: Double): Double;
+var
+  gc: Double; //variable to hold the gravitational constant.
+begin
+  gc := 6.67*10**-11;
+  Exit(gc * (mass*10**24) / (radius*1000)**2);
+
+  // any code here bellow that exit will never be executed
+end;                               
+```
