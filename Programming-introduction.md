@@ -289,3 +289,107 @@ over several lines!!
 ```
 
 Comments in the code are strongly recommended as you are often not the only one who will use this code, and it will make it easier for others to understand and possibly encourage reuse of your work.
+
+&nbsp;
+
+# Variables
+
+Variables are essentially words that hold a value or data. Only letters (both upper and lower case) and underscores `_` are allowed, and numbers can be used after that. In many languages it is important to distinguish between uppercase and lowercase letters as they are technically different words: X is not the same as x. But in Pascal (Lape/Simba) this is not the case, Pascal is a case-insensitive language, it will not distinguish between a word in lowercase, and the same word in uppercase. Variables are used to store data that can be used later in the program. Think of a variable as a container that can hold different types of information, such as numbers or text.
+
+Thus, it is not allowed to start a variable name with a number, e.g. `3pi`. Numbers can only come after the first letters or underscore. `_3pi` is allowed.
+
+If you want to bind several words together under the same variable, it is not allowed to use spaces like this: `rocket speed`. You can write it in one of two ways: `rocket_speed` or `rocketSpeed`, where the latter is the preferred way. Note that I use a lowercase letter; this is appropriate because capitalized first letters usually indicate that this is the name of a function. Other languages have other naming conventions, and you can often find some sort of guideline for these language specific naming conventions.
+
+
+### Use of Variables (Examples below follow the formula: v0 = v1 + a * t):
+Let's take a variable named `speed`. We want it to contain the number `12`, and another variable called `time` with a value of `604`, and `acceleration` with a value of `2.1`. We proceed as follows:
+```
+// declare the variables, and their datatype. Since they may contain decimals we use double.
+var
+  speed, time, acceleration, newSpeed: Double; 
+
+// start the code block with begin
+begin
+  // give values to the variables. They are by default `0`.
+  speed := 12;         // 12 m/s
+  time  := 604;        // 4 minutes
+  acceleration := 2.1; // 2.1 meters per second
+end;
+```
+
+We can now use these variables in an expression to create a fourth variable, a new speed, so before the `end` we add
+```pascal
+  newSpeed := speed + acceleration * time;
+```
+
+and finally print it:
+```pascal
+  newSpeed := speed + acceleration * time;
+  WriteLn newSpeed;
+```
+
+So the codeblock (the area between `begin` and `end`) would look like this:
+```pascal
+begin
+  // give values to the variables. They are by default `0`.
+  speed := 12;         // 12 m/s
+  time  := 604;        // 4 minutes
+  acceleration := 2.1; // 2.1 meters per second
+
+  newSpeed := speed + acceleration * time;
+  WriteLn newSpeed;
+end;
+```
+
+We can also use compound operators to further increase the speed in the original variable `speed` instead of creating a new variable:
+```pascal
+  speed += acceleration * time;
+  WriteLn speed;
+```
+
+We have now stored the new velocity/value in the variable newSpeed, and we have updated the old variable speed with a new value.
+
+
+We've looked at some examples with simple data types, and now let's move on to something a little more complex: arrays. Arrays allow us to store multiple values in a single container. For instance, we can store several values for speed, time, and acceleration on the same line.
+
+Here's an example:
+
+```pascal
+var
+  speeds, times, accels: array of Double;
+begin
+  speeds := [12,   5.3,  3.7,  23];
+  times  := [100,  35,   10,   60*3];
+  accels := [0.1,  1.2,  2.1,  0.5];
+end;
+```
+
+The elements in the array are numbered starting from 0, with the first element being element 0. We can access the elements of the array using their index. For example, speeds[0] corresponds to the first value in the speeds array, which is `12`.
+
+We can use the values stored in the lists to perform calculations, as in the following code:
+
+```pascal
+var
+  speed0, speed1, speed2, speed3: Double;
+begin
+  speed0 = speeds[0] + times[0] * accels[0];  // 12 + 100  * 0.1
+  speed1 = speeds[1] + times[1] * accels[1];  // 5.3 + 35 * 1.2
+  speed2 = speeds[2] + times[2] * accels[2];  // 3.7 + 10 * 2.1
+  speed3 = speeds[3] + times[3] * accels[3];  // 23 + 60*3 * 0.5
+end;
+```
+
+In the code above, we calculate the speed at different times using the values stored in the speeds, times, and accels lists.
+
+You can also assign new values to elements in the list just as you would with a regular variable:
+
+```pascal
+begin
+  speeds[0] = 3;   // set speeds[0] to 3
+  times[1] -= 30;  // subtract 30 from times[1]
+  accels[3] = 0.5; // set accels[3] to 0.5
+end;
+```
+This changes the value of the first element in the speeds list to 3, subtracts 30 from the second element in the times list, and changes the value of the last element in the accels list to 0.5.
+
+This numbering system is similar to the mathematical convention of using subscripts (e.g., v₁, v₂, v₃) to denote different values of a variable in a formula.
