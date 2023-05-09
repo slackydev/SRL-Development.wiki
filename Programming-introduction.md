@@ -14,7 +14,7 @@ Simba uses a dialect of Pascal, which is influenced by Object Pascal, the langua
 
 **Char** - A char is a single character such as 'a' or '9'. This datatype will occupy 1 byte of memory, an alias for this in lape is `ansichar`.
 
-**String** - A string is collection of characters `char`, for example `'Hello world'`. This datatype will occupy an undefined amount of byte of memory.
+**String** - A string is collection of characters `char`, for example `'Hello world'`. This datatype will occupy an undefined amount of memory, it depends on the length of the string.
 
 These basic core datatypes are used extensively when programming, and are the building blocks for more complex data structures and objects. By understanding these basic datatypes, you can start to build more complex programs and applications in Simba.
 
