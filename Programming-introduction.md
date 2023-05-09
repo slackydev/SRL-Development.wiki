@@ -2,8 +2,15 @@ Work in progress
 
 # Highly specific types
 
-Computers processor requires knowledge about datatypes, it must know every detail. Processors require floating-point numbers to be defined as either `single` (32-bit) or `double` (64-bit), while for positive integers, you can use unsigned integers: `uint8`, `uint16`, `uint32`, `uint64`. For integers with a sign, meaning it allows a negative number, are defined with `int8`, `int16`, `int32`, `int64`. This is relevant for memory usage and how efficiently the processor can solve the instruction; smaller is not always better. These names may vary from language to language, for example, they can be called `BYTE`, `WORD`, `DWORD`, and `QWORD` for unsigned integers in another language, or have multiple names for the same type in another language, simply to cater to everyone. 
+Computers need to know about the type of data they are working with. There are different types of data, such as numbers and text, and each type has different requirements for processing. For example, when dealing with numbers, a computer needs to know if the number is a whole number or a decimal number, and how big or small the number can be.
 
+When it comes to numbers, there are different types of data that a computer can use. For example, there are data types for floating-point numbers, which are decimal numbers that can be very large or very small. These types are called `single` (32-bit) or `double` (64-bit) depending on how much space they take up in the computer's memory.
+
+For whole numbers, there are different types of data that a computer can use depending on whether the number can be negative or not. For positive whole numbers, the computer can use unsigned integers, which come in different sizes such as `uint8`, `uint16`, `uint32`, and `uint64`. These sizes represent how many bits are used to store the number in memory.
+
+For whole numbers that can be negative, the computer can use signed integers, which also come in different sizes such as `int8`, `int16`, `int32`, and `int64`. These sizes represent how many bits are used to store the number in memory, and whether the number can be negative or positive.
+
+It's important for programmers to choose the appropriate data type for the data they are working with, as this can affect how efficiently the program runs. Smaller data types may use less memory, but they may also be less precise or take longer to process, depending on a variety of variables. Different programming languages may use different names for these data types, but they all serve the same purpose of defining how data is stored in a computer's memory.
 
 # Bits and Bytes
 
