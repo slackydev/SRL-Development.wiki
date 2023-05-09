@@ -60,7 +60,7 @@ Don't be intimidated by the vague description, we will go into more detail on se
 
 A large number of the same symbols are used across different programming languages. Most of these symbols are operators, and they have an "order of precedence", which determines the order in which operations are performed. This is similar to mathematical expressions where + and - are performed after * and /, which in turn are performed after ** (exponentiation). 
 
-_Important: Note the order in which they are listed, with the ones that are performed last being mentioned first._
+Important: Note the order in which they are listed, with the ones that are performed last being mentioned first. There may be some inaccuracies in this section, but it should give you a decent image of the order of precedence.
 
 These operators are evaluated before logical operators, allowing the logical operators to work with the resulting True or False values. The following comparison operators are available:
 &nbsp;
@@ -77,7 +77,15 @@ These operators are evaluated before logical operators, allowing the logical ope
 | **Greater than or equal to** | `>=`   | `10 >= 2`  |
 &nbsp;
 
-### bitwise operations
+### Addition Operators
+
+These are solved last:
+| Operator         | Symbol | Example      |
+|------------------|--------|--------------|
+| **Addition**     | +      | `10 + 2`     |
+| **Subtraction**  | -      | `10 - 2`     |
+
+### Bitwise operations
 
 Bitwise operators modify the bit structure of a number and are less commonly used in practice. They are often used for "bit manipulation" to optimize complex mathematical expressions for a machine. The following bitwise operators are available:
 
@@ -91,14 +99,14 @@ Bitwise operators modify the bit structure of a number and are less commonly use
 | **NOT/Invert**   | `not`  | `not 2`      |
 &nbsp;
 
-### logical operations
+### Logical operations
 
 Logical operators combine two expressions to produce a logical result of either `True` or `False`. The three examples below result in `True`. We use the same operator as their binary equivalent, which may be a little confusing, but that's Pascal, not common in other languages. 
 | Operator         | Symbol | Example                          |
 |------------------|--------|----------------------------------|
-| **Logical AND**  | `and`  | `(10 + 2 = 12) and (5 + 1 = 6)`) |
-| **Logical OR**   | `or`   | `(10 + 2 = 1) or (5 + 1 = 6)`)   |
-|* **Logical NOT** | `not`  | `not (10 + 2 = 1))               |
+| **Logical AND**  | `and`  | `(10 + 2 = 12) and (5 + 1 = 6)`  |
+| **Logical OR**   | `or`   | `(10 + 2 = 1) or (5 + 1 = 6)`    |
+| **Logical NOT**  | `not`  | `not (10 + 2 = 1)`               |
 
 In simplified terms:
 
@@ -107,15 +115,7 @@ In simplified terms:
 * `not False` results in `True` (the expression is reversed)
 &nbsp;
 
-### Arithmetic Operators
-These operators must be evaluated before comparison of the resulting values. Some operators have a higher precedence than others, so they have the highest order of precedence:
-
-These are solved last:
-| Operator         | Symbol | Example      |
-|------------------|--------|--------------|
-| **Addition**     | +      | `10 + 2`     |
-| **Subtraction**  | -      | `10 - 2`     |
-
+### Multiplication operators
 These are solved second to last:
 | Operator           | Symbol       | Example                                              |
 |--------------------|--------------|------------------------------------------------------|
@@ -136,6 +136,7 @@ This is solved first
 
 To override the default order of operations, you can use parentheses `(` and `)` just like in mathematics. It may be helpful to use extra parentheses at first if you're unsure, but it may quickly clutter up the code.
 &nbsp;
+
 
 ### Assign operators
 Operators are used to assign a value to a variable. In the last example, a is already defined earlier, so we are just updating it.
