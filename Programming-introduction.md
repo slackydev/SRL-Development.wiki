@@ -141,7 +141,7 @@ Don't be intimidated by the vague description, we will go into more detail on se
 * **end**: Marks the end of a block of code.
 * **if, then**: Used to define conditional statements. `if` is followed by the condition to evaluate, and `then` marks the beginning of the code to be executed if the condition is true.
 * **else**: Marks the beginning of the code to be executed if the condition in the preceding `if`-statement is false.
-**repeat, until**: Used to create a loop that will run repeatedly until a condition is met.
+* **repeat, until**: Used to create a loop that will run repeatedly until a condition is met.
 * **for, to, do**: Used to create a loop that will iterate over a range of values. `for` is followed by the variable that will be used to iterate, `to` defines the range of values, and `do` marks the beginning of the code to be executed in each iteration.
 * **while, do**: Used to create a loop that will run repeatedly as long as a condition is true. `while` is followed by the condition to evaluate, and `do` marks the beginning of the code to be executed in each iteration.
 * **writeln**: Used to print text to the debug box in Simba.
