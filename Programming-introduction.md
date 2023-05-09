@@ -546,3 +546,63 @@ begin
   // any code here bellow that exit will never be executed
 end;                               
 ```
+
+
+# If-statements
+If-statements are used in code to execute a part of it only if a certain condition is met. The condition is usually a logical or mathematical expression that evaluates to either `True` or `False`, which are values of the boolean data type. To use an `if`-statement, you write the keyword `if`, followed by the condition and a `then`. The code that should be executed if the condition is `True` is written in a new code-block under the `if`-statement.
+
+```pascal
+begin
+  if 100 = 100 then
+  begin
+    WriteLn('It seems that 100 is in fact 100!');
+  end;
+end;
+```
+
+You can also add an 'else if' statement, to test for another condition if the previous one was not met. You may add as many 'else if' statements as needed.
+
+```pascal
+begin
+  if 100 = 100 then
+  begin
+    WriteLn('It seems that 100 is in fact 100!');
+  end 
+  else if 100 = 150 then
+  begin
+    WriteLn('It seems as though logic is broken, because this is impossible');
+  end;
+end;
+```
+
+Lastly, you can add an 'else' statement to the end of the block of 'if' and 'else if' statements. This block of code will be executed only if none of the previous conditions are met. The 'else' statement doesn't require a condition, just the keyword 'else'.
+
+```pascal
+begin
+  if 100 = 100 then
+  begin
+    WriteLn('It seems that 100 is in fact 100!');
+  end 
+  else if 100 = 150 then
+  begin
+    WriteLn('It seems as though logic is broken, because this is impossible');
+  end
+  else
+  begin
+    WriteLn('Well, this is interesting...');
+  end;
+end;
+```
+
+Now this looks quite lengthy for such a piece of code, and in fact it is. In any case where you only have a single statement after the conditional, you can drop writing "begin" and "end", this also requires you to trim away the semicolons after each statements:
+
+```pascal
+begin
+  if 100 = 100 then
+    WriteLn('It seems that 100 is in fact 100!')
+  else if 100 = 150 then
+    WriteLn('It seems as though logic is broken, because this is impossible')
+  else
+    WriteLn('Well, this is interesting...'); //<-- keep the semicolon here, this is the last part of the if-else sequence.
+end;
+```
