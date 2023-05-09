@@ -303,7 +303,7 @@ If you want to bind several words together under the same variable, it is not al
 
 ### Use of Variables (Examples below follow the formula: v0 = v1 + a * t):
 Let's take a variable named `speed`. We want it to contain the number `12`, and another variable called `time` with a value of `604`, and `acceleration` with a value of `2.1`. We proceed as follows:
-```
+```pascal
 // declare the variables, and their datatype. Since they may contain decimals we use double.
 var
   speed, time, acceleration, newSpeed: Double; 
