@@ -275,7 +275,7 @@ var
   value: Double;
 begin
   // This is the number pi
-  pi := 3.14159265; // in front is the number pi
+  value := 3.14159265; // in front is the number pi
   // Above is the number pi
 end;
 ```
