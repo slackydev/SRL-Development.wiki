@@ -606,3 +606,22 @@ begin
     WriteLn('Well, this is interesting...'); //<-- keep the semicolon here, this is the last part of the if-else sequence.
 end;
 ```
+
+
+As an example, we can generate a random number using the 'Random' function in Simba. We assign the number `5` to the variable `a`, and we assign a random number between `2` and `8` to the variable `b`. We then use an if-statement to compare `a` and `b` and print a message depending on which one is greater. If `a` is greater, the message `a is greater than b` is printed. If `a` is less than `b`, the message `a is less than b` is printed. If neither condition is met, the message `a is equal to b` is printed.
+
+```pascal
+var
+  a, b: Int32;
+begin
+  a := 5;
+  b := Random(2,8);
+
+  if a > b then
+    WriteLn('a is greater than b')
+  else if a < b then
+    WriteLn('a is less than b')
+  else
+    WriteLn('a is equal to b'); //<-- keep the semicolon here, this is the last part of the if-else sequence.
+end;
+```
