@@ -464,6 +464,7 @@ We can also print it out in a slightly nicer and more organized way:
   WriteLn('Gravity on Venus: ', venusGravity, ' m/s^2');
 ```
 
+&nbsp;
 
 Let's take a few steps back and go through the creation and use of a function. A function has a "header", that is, the definition of the function itself, this part defines what the function will be called, what the parameters of the function will be called, and the number of parameters, and what type the parameters are. Arguments are the data we send to the function when it is to be used, these arguments fill in the parameters.
 
