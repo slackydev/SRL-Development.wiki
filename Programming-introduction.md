@@ -626,3 +626,86 @@ begin
     WriteLn('a is equal to b'); //<-- keep the semicolon here, this is the last part of the if-else sequence.
 end;
 ```
+
+# For-loops
+
+For-loops in Lape are used to execute a set of statements repeatedly for a specified number of times or over a range of values. The for-loop works by specifying an initial value, an end value, and alternatively a step value, by default the step value is 1.
+
+The basic syntax of a for-loop in Pascal is:
+
+```pascal
+var
+  counter: Int32;
+begin
+  for counter := <initial value> to <end value> do
+  begin
+    { statements to be executed }
+  end;
+end;
+```
+
+The counter variable (known as iterator) is the loop control variable that is initialized to <initial value>, and the loop executes until counter reaches the <end value>, this is an inclusive value. The <step value> specifies the increment or decrement value of counter after each iteration. This is not something that exists in Pascal languages in general, and is a quirk of the Lape dialect.
+
+For example, the following for-loop prints the numbers 0 to 10:
+
+```pascal
+var i: Int32;
+begin
+  for i:=0 to 10 do
+  begin
+    WriteLn(i);
+  end;
+end;
+```
+In this example, `i` is the iterator that is initialized to 0 and incremented by 1 after each iteration. The loop executes until `i` reaches 10.
+
+The following for-loop prints the even numbers from 2 to 10:
+
+```pascal
+var i: Int32;
+begin
+  for i := 2 to 10 with 2 do
+  begin
+    WriteLn(i);
+  end;
+end;
+```
+
+You can also use a for-loop with an array, there are two ways of doing this. For example, the following for-loop calculates the sum of an array:
+
+```pascal
+var
+  arr: array of Int32;
+  sum, i: Int32;
+begin
+  arr := [1,2,3,4,5,6,7,8,9];
+  for i:=0 to High(arr) do
+  begin
+    WriteLn('Adding current value to sum: ', arr[i]);
+    sum := sum + arr[i];
+  end;
+  WriteLn('The sum is: ', sum);
+end.
+```
+In this example, the arr array contains 9 integers, and the for-loop reads each integer and adds it to the sum variable. The loop executes until `i` reaches High(arr) which is equal to the length of the array minus one.
+
+The other way is to use the for-in-do loop, which is another one of Lapes special features:
+```pascal
+var
+  arr: array of Int32;
+  sum, element: Int32;
+begin
+  arr := [1,2,3,4,5,6,7,8,9];
+  for element in arr do
+  begin
+    WriteLn('Adding current value to sum: ', element);
+    sum := sum + element;
+  end;
+  WriteLn('The sum is: ', sum);
+end.
+```
+This may in a lot of cases be a better, simpler solution when dealing with arrays.
+
+&nbsp;
+
+In conclusion, for-loops in Lape are an essential tool for executing a set of statements repeatedly. They provide a straightforward and flexible way to perform iterative tasks, such as printing values or iterating over arrays. Understanding how to use for-loops in Lape is critical for any programmer who wants to create efficient and effective programs.
