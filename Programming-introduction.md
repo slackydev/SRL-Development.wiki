@@ -1,9 +1,18 @@
 Work in progress
 
+# Introduction
+
+Simba is a tool for automating tasks using programming, it can in theory automate anything, since it uses a fully featured programming language called Lape, it can be used for all sorts of tasks, tasks not even related to automations, yes, you can probably make silly games with Simba. 
+
+Learning Simba without a background in programming, without any programming experience can be valuable beyond Simba, concepts you learn using Simba can easily be translated to other programming languages. If you are confident in Lape, you can easily within very little time write code in say for example JavaScript, C, Python, and so on. You'd be able to read code in other languages without much strain, and without even knowing those languages. So I call this a programming introduction, not a Lape introduction, not a Simba introduction.
+
+Follow this, use it as a reference, tinker around in Simba, in the end you might just be able to make a simple macro.
+
+&nbsp;
+
 # Basic datatypes
 
 Simba uses a dialect of Pascal, which is influenced by Object Pascal, the language is called Lape. It's a a strongly-typed programming language, which means that all variables must be declared with a specific datatype when they are created. There are several core datatypes in Pascal, here are the ones that come to mind:
-
 
 
 **Integer** - An integer is a whole number without a decimal point. Lape provides several integer types, and the same type may have many names, byte, shortint, integer, and int64. The size of these types varies, with byte being the smallest (allowing values from 0 to 255) and int64 being the largest. For more details see the next section.
@@ -18,6 +27,7 @@ Simba uses a dialect of Pascal, which is influenced by Object Pascal, the langua
 
 These basic core datatypes are used extensively when programming, and are the building blocks for more complex data structures and objects. By understanding these basic datatypes, you can start to build more complex programs and applications in Simba.
 
+&nbsp;
 
 # Complex structures
 
@@ -49,7 +59,7 @@ type
   end;
 ```
 With this we have defined the structure, and how it looks, but this is just a definition. It doesn't store anything. We can now create a variable of this datatype to store information about a student:
-```
+```pascal
 var
   john: TStudent;
 begin
@@ -71,7 +81,7 @@ end;
 ```
 
 ## Arrays
-Arrays are another highly important datatype when working with Simba and Lape. They are used to store collections of values of the same datatype. An array is defined by specifying the datatype of the elements and using the array keyword `array of Int32`. Arrays can be resized and manipulated while the program is running. Arrays are useful for storing and manipulating large amounts of data. 
+Arrays are another highly important structure when working with Simba and Lape. They are used to store collections of values of the same datatype. An array is defined by specifying the datatype of the elements and using the array keyword `array of Int32`. Arrays can be resized and manipulated while the program is running. Arrays are useful for storing and manipulating large amounts of data. 
 
 > A real world analogy of arrays could be something like your collection of screwdriver bit sets, where each bit is stored in each their little holder (called element) in the box (the box is the array). The first bit is located at index `0` and the last would be located at "the number of bits" minus 1. Now a bitset is not usually stored in a straight series, but have rows, and such, but ignore that, think of them as in a line, where you can count them from start to finish. It may start out ordered, but you are free to screw up the order of that screwdriver bit sets. This is how arrays work, they do not care about the order the elements are in, and if you want it ordered, it's up to you to maintain order.
 
@@ -86,13 +96,18 @@ begin
   myArray := [1,2,3,4,5,4,3,2,1];
   WriteLn myArray;
  
-  // access first item:
+  // access first element:
   WriteLn myArray[0];
+
+  // access second element:
+  WriteLn myArray[1];
 
   // access last item:
   WriteLn myArray[High(myArray)];
 end;
 ```
+
+In Simba, you will be working a lot with arrays, notably `array of TPoint` called `TPointArray`, but also a two dimensional array. This is an array of arrays. So every element in the array is another array.
 
 &nbsp;
 
@@ -107,6 +122,8 @@ For whole numbers, there are different types of data that a computer can use dep
 For whole numbers that can be negative, the computer can use signed integers, which also come in different sizes such as `int8`, `int16`, `int32`, and `int64`. These sizes represent how many bits are used to store the number in memory, and whether the number can be negative or positive.
 
 It's important for programmers to choose the appropriate data type for the data they are working with, as this can affect how efficiently the program runs. Smaller data types may use less memory, but they may also be less precise or take longer to process, depending on a variety of variables. Different programming languages may use different names for these data types, but they all serve the same purpose of defining how data is stored in a computer's memory.
+
+&nbsp;
 
 # Bits and Bytes
 
@@ -144,7 +161,7 @@ Don't be intimidated by the vague description, we will go into more detail on se
 * **repeat, until**: Used to create a loop that will run repeatedly until a condition is met.
 * **for, to, do**: Used to create a loop that will iterate over a range of values. `for` is followed by the variable that will be used to iterate, `to` defines the range of values, and `do` marks the beginning of the code to be executed in each iteration.
 * **while, do**: Used to create a loop that will run repeatedly as long as a condition is true. `while` is followed by the condition to evaluate, and `do` marks the beginning of the code to be executed in each iteration.
-* **writeln**: Used to print text to the debug box in Simba.
+* **writeln**: Used to print text to the debug box in Simba. Arguably not a keyword, but a "compiler instruction"
 * **break, continue**: `break` is used to exit a loop prematurely, while `continue` is used to skip to the next iteration of a loop.
 * **case**: Used to define a conditional statement with multiple possible outcomes based on the value of a variable.
 
@@ -710,3 +727,8 @@ This may in a lot of cases be a better, simpler solution when dealing with array
 &nbsp;
 
 In conclusion, for-loops in Lape are an essential tool for executing a set of statements repeatedly. They provide a straightforward and flexible way to perform iterative tasks, such as printing values or iterating over arrays. Understanding how to use for-loops in Lape is critical for any programmer who wants to create efficient and effective programs.
+
+
+# While loops
+Much like for loops, while loops repeat the contents of the loop, until the condition is no longer met. 
+
