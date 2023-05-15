@@ -736,7 +736,7 @@ In conclusion, for-loops in Lape are an essential tool for executing a set of st
 &nbsp;
 
 # While loops
-Much like for loops, while loops repeat the contents of the loop, until the condition is no longer met. They are equal to if-statements above, except they generally do not allow alternative conditions with an else statement, in lape however, you can actually use an else-statement, but you will rarely ever need that.
+Much like for loops, while loops repeat the contents of the loop, until the condition is no longer met. They are in a sense equal to if-statements your learned about above, in the sense that they only enter the loop block when the condition is met. And they will repeat going into it until the condition is no longer met.
 
 ```pascal
 while True do
@@ -745,6 +745,25 @@ begin
 end;
 ```
 
-This is a basic while-loop that never ends, it's condition is _always_ True.
+This is a basic while-loop that never ends, it's condition is _always_ True. 
+
+Another simple example would be a counting loop, say we want to count to 10, with a 1 second interval between:
+```pascal
+var
+  counter: Int32;
+begin
+  counter := 1;
+  while counter <= 10 do
+  begin
+    WriteLn('The value is: ', counter); // Write the value to debug box
+
+    Sleep(1000); // wait for 1000 milliseconds (or 1 second)
+
+    counter += 1; // increase the counter by 1 for next iteration.
+  end;
+end;
+```
+
+
 
 
