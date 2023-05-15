@@ -318,7 +318,8 @@ Thus, it is not allowed to start a variable name with a number, e.g. `3pi`. Numb
 If you want to bind several words together under the same variable, it is not allowed to use spaces like this: `rocket speed`. You can write it in one of two ways: `rocket_speed` or `rocketSpeed`, where the latter is the preferred way. Note that I use a lowercase letter; this is appropriate because capitalized first letters usually indicate that this is the name of a function. Other languages have other naming conventions, and you can often find some sort of guideline for these language specific naming conventions.
 
 
-### Use of Variables (Examples below follow the formula: v0 = v1 + a * t):
+### Use of Variables:
+- *Examples below follow the formula: `v0 = v1 + a * t`*
 Let's take a variable named `speed`. We want it to contain the number `12`, and another variable called `time` with a value of `604`, and `acceleration` with a value of `2.1`. We proceed as follows:
 ```pascal
 // declare the variables, and their datatype. Since they may contain decimals we use double.
