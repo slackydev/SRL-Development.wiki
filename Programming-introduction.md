@@ -319,7 +319,8 @@ If you want to bind several words together under the same variable, it is not al
 
 
 ### Use of Variables:
-- *Examples below follow the formula: `v0 = v1 + a * t`*
+- *Examples bellow follow the formula: `v0 = v1 + a * t`*
+
 Let's take a variable named `speed`. We want it to contain the number `12`, and another variable called `time` with a value of `604`, and `acceleration` with a value of `2.1`. We proceed as follows:
 ```pascal
 // declare the variables, and their datatype. Since they may contain decimals we use double.
@@ -566,6 +567,7 @@ begin
 end;                               
 ```
 
+&nbsp;
 
 # If-statements
 If-statements are used in code to execute a part of it only if a certain condition is met. The condition is usually a logical or mathematical expression that evaluates to either `True` or `False`, which are values of the boolean data type. To use an `if`-statement, you write the keyword `if`, followed by the condition and a `then`. The code that should be executed if the condition is `True` is written in a new code-block under the `if`-statement.
@@ -645,6 +647,8 @@ begin
     WriteLn('a is equal to b'); //<-- keep the semicolon here, this is the last part of the if-else sequence.
 end;
 ```
+
+&nbsp;
 
 # For-loops
 
@@ -729,7 +733,18 @@ This may in a lot of cases be a better, simpler solution when dealing with array
 
 In conclusion, for-loops in Lape are an essential tool for executing a set of statements repeatedly. They provide a straightforward and flexible way to perform iterative tasks, such as printing values or iterating over arrays. Understanding how to use for-loops in Lape is critical for any programmer who wants to create efficient and effective programs.
 
+&nbsp;
 
 # While loops
-Much like for loops, while loops repeat the contents of the loop, until the condition is no longer met. 
+Much like for loops, while loops repeat the contents of the loop, until the condition is no longer met. They are equal to if-statements above, except they generally do not allow alternative conditions with an else statement, in lape however, you can actually use an else-statement, but you will rarely ever need that.
+
+```pascal
+while True do
+begin
+  // do something
+end;
+```
+
+This is a basic while-loop that never ends, it's condition is _always_ True.
+
 
