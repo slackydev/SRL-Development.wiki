@@ -182,10 +182,35 @@ A large number of the same symbols are used across different programming languag
 
 Important: Note the order in which they are listed, with the ones that are performed last being mentioned first. There may be some inaccuracies in this section, but it should give you a decent image of the order of precedence.
 
-These operators are evaluated before logical operators, allowing the logical operators to work with the resulting True or False values. The following comparison operators are available:
 &nbsp;
 
+### Assign operators
+Operators are used to assign a value to a variable. In the last example, a is already defined earlier, so we are just updating it. 
+
+| Operator         | Symbol | Example      |
+|------------------|--------|--------------|
+| Assign           | `:=`   | `a := 100`   |
+| Add & assign     | `+=`   | `a += 100`   |
+| Subtract & assign| `-=`   | `a -= 100`   |
+| Multiply & assign| `*=`   | `a *= 2`     |
+| Divide & assign  | `/=`   | `a /= 2`     |
+| Power & assign   | `**=`  | `a **= 2`    |
+
+These operations are combinations to shorten the code. Let's say we have a variable named `a` with an unknown value, but you want to add `100` to the variable. The obvious solution would be to write:
+```pascal
+a := a + 100
+```
+
+This can be shortened to:
+```pascal
+a += 100
+```
+
+All the "combo assign operators" or "c-operators" work in a similar fashion. For example, `-=` subtracts the sum given on the right-hand side from the variable on the left-hand side and stores the result in the variable on the left-hand side. `/=` divides the variable on the left-hand side by the sum given on the right-hand side and stores the result in the variable on the left-hand side.
+
 ### Comparison Operators
+
+These operators are evaluated before logical operators, allowing the logical operators to work with the resulting True or False values. The following comparison operators are available:
 
 | Operator                     | Symbol | Example    |
 |------------------------------|--------|------------|
@@ -254,33 +279,8 @@ This is solved first, even before unary minus.
 So for example in the case of the power / exponentiation operator `-10**2` is actually `-(10**2)`.
 
 To override the default order of operations, you can use parentheses `(` and `)` just like in mathematics. It may be helpful to use extra parentheses at first if you're unsure, but it may quickly clutter up the code.
+
 &nbsp;
-
-
-### Assign operators
-Operators are used to assign a value to a variable. In the last example, a is already defined earlier, so we are just updating it.
-
-| Operator         | Symbol | Example      |
-|------------------|--------|--------------|
-| Assign           | `:=`   | `a := 100`   |
-| Add & assign     | `+=`   | `a += 100`   |
-| Subtract & assign| `-=`   | `a -= 100`   |
-| Multiply & assign| `*=`   | `a *= 2`     |
-| Divide & assign  | `/=`   | `a /= 2`     |
-| Power & assign   | `**=`  | `a **= 2`    |
-
-These operations are combinations to shorten the code. Let's say we have a variable named `a` with an unknown value, but you want to add `100` to the variable. The obvious solution would be to write:
-```pascal
-a := a + 100
-```
-
-This can be shortened to:
-```pascal
-a += 100
-```
-
-All the "combo assign operators" or "c-operators" work in a similar fashion. For example, `-=` subtracts the sum given on the right-hand side from the variable on the left-hand side and stores the result in the variable on the left-hand side. `/=` divides the variable on the left-hand side by the sum given on the right-hand side and stores the result in the variable on the left-hand side.
-
 
 # Comments
 
