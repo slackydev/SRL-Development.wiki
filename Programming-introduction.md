@@ -195,11 +195,10 @@ These operators are evaluated before logical operators, allowing the logical ope
 | **Greater than**             | `>`    | `10 > 2`   |
 | **Less than or equal to**    | `<=`   | `10 <= 2`  |
 | **Greater than or equal to** | `>=`   | `10 >= 2`  |
-&nbsp;
 
 ### Addition Operators
 
-These are solved last:
+Just like in mathematics these are computer after any multiplication, or division:
 | Operator         | Symbol | Example      |
 |------------------|--------|--------------|
 | **Addition**     | +      | `10 + 2`     |
@@ -217,7 +216,6 @@ Bitwise operators modify the bit structure of a number and are less commonly use
 | **Shift Left**   | `shl`  | `10 shl 2`   |
 | **Shift Right**  | `shr`  | `10 shr 2`   |
 | **NOT/Invert**   | `not`  | `not 2`      |
-&nbsp;
 
 ### Logical operations
 
@@ -248,11 +246,12 @@ This has to be solved before the ones over
 |------------------|--------|----------|
 | **Unary Minus**  | `-`    | `-999`   |
 
-This is solved first
+This is solved first, even before unary minus.
 | Operator           | Symbol | Example      |
 |--------------------|--------|--------------|
 | **Exponentiation** | `**`   | `10 ** 2`    |
 
+So for example in the case of the power / exponentiation operator `-10**2` is actually `-(10**2)`.
 
 To override the default order of operations, you can use parentheses `(` and `)` just like in mathematics. It may be helpful to use extra parentheses at first if you're unsure, but it may quickly clutter up the code.
 &nbsp;
