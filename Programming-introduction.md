@@ -181,7 +181,6 @@ Don't be intimidated by the vague description, we will go into more detail on se
 A large number of the same symbols are used across different programming languages. Most of these symbols are operators, and they have an "order of precedence", which determines the order in which operations are performed. This is similar to mathematical expressions where + and - are performed after * and /, which in turn are performed after ** (exponentiation). 
 
 Important: Note the order in which they are listed, with the ones that are performed last being mentioned first. There may be some inaccuracies in this section, but it should give you a decent image of the order of precedence.
-
 &nbsp;
 
 ### Assign operators
